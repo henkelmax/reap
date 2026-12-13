@@ -1,0 +1,13 @@
+package de.maxhenkel.reap;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
+
+public class ModTags {
+
+    public static final TagKey<Block> HARVESTABLE = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(ReapMod.MODID, "harvestable"));
+    public static final TagKey<Block> TREE_GROUND = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(ReapMod.MODID, "tree_ground"));
+
+}
