@@ -1,16 +1,21 @@
 package de.maxhenkel.reap;
 
 import de.maxhenkel.corelib.config.ConfigBase;
-import de.maxhenkel.corelib.tag.Tag;
-import de.maxhenkel.corelib.tag.TagUtils;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
+import java.util.function.Predicate;
 
 public class ServerConfig extends ConfigBase {
 
@@ -25,10 +30,10 @@ public class ServerConfig extends ConfigBase {
     public final ModConfigSpec.DoubleValue dynamicTreeBreakingMinSpeed;
     public final ModConfigSpec.DoubleValue dynamicTreeBreakingPerLog;
 
-    public List<Tag<Block>> reapWhitelist;
-    public List<Tag<Block>> logTypes;
-    public List<Tag<Block>> groundTypes;
-    public List<Tag<Item>> allowedTreeTools;
+    public List<Predicate<Holder<Block>>> reapWhitelist;
+    public List<Predicate<Holder<Block>>> logTypes;
+    public List<Predicate<Holder<Block>>> groundTypes;
+    public List<Predicate<Holder<Item>>> allowedTreeTools;
 
     public ServerConfig(ModConfigSpec.Builder builder) {
         super(builder);
@@ -89,10 +94,29 @@ public class ServerConfig extends ConfigBase {
     }
 
     private void onConfigChange() {
-        reapWhitelist = reapWhitelistSpec.get().stream().map(s -> TagUtils.getBlock(s, true)).filter(Objects::nonNull).collect(Collectors.toList());
-        logTypes = logTypesSpec.get().stream().map(s -> TagUtils.getBlock(s, true)).filter(Objects::nonNull).collect(Collectors.toList());
-        groundTypes = groundTypesSpec.get().stream().map(s -> TagUtils.getBlock(s, true)).filter(Objects::nonNull).collect(Collectors.toList());
-        allowedTreeTools = allowedTreeToolsSpec.get().stream().map(s -> TagUtils.getItem(s, true)).filter(Objects::nonNull).collect(Collectors.toList());
+        reapWhitelist = parseEntries(reapWhitelistSpec.get(), Registries.BLOCK);
+        logTypes = parseEntries(logTypesSpec.get(), Registries.BLOCK);
+        groundTypes = parseEntries(groundTypesSpec.get(), Registries.BLOCK);
+        allowedTreeTools = parseEntries(allowedTreeToolsSpec.get(), Registries.ITEM);
+    }
+
+    private static <T> List<Predicate<Holder<T>>> parseEntries(List<? extends String> entries, ResourceKey<? extends Registry<T>> registry) {
+        List<Predicate<Holder<T>>> predicates = new ArrayList<>();
+        for (String entry : entries) {
+            if (entry.startsWith("#")) {
+                Identifier id = Identifier.tryParse(entry.substring(1));
+                if (id != null) {
+                    TagKey<T> tag = TagKey.create(registry, id);
+                    predicates.add(holder -> holder.is(tag));
+                }
+            } else {
+                Identifier id = Identifier.tryParse(entry);
+                if (id != null) {
+                    predicates.add(holder -> holder.is(id));
+                }
+            }
+        }
+        return predicates;
     }
 
 }
