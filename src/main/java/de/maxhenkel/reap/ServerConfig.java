@@ -42,22 +42,13 @@ public class ServerConfig extends ConfigBase {
                         "minecraft:wheat",
                         "minecraft:beetroots",
                         "minecraft:cocoa"
-                ), Objects::nonNull);
+                ), () -> "", Objects::nonNull);
         logTypesSpec = builder
                 .comment("The log blocks that are allowed to get harvested by the tree harvester")
                 .comment("Examples: 'minecraft:oak_log', '#minecraft:logs'")
                 .defineList("tree_harvesting.log_types", Arrays.asList(
-                        "minecraft:acacia_log",
-                        "minecraft:birch_log",
-                        "minecraft:dark_oak_log",
-                        "minecraft:jungle_log",
-                        "minecraft:oak_log",
-                        "minecraft:spruce_log",
-                        "minecraft:crimson_stem",
-                        "minecraft:warped_stem",
-                        "minecraft:mangrove_log",
-                        "minecraft:cherry_log"
-                ), Objects::nonNull);
+                        "#minecraft:logs"
+                ), () -> "", Objects::nonNull);
         groundTypesSpec = builder
                 .comment("The blocks that are allowed below logs that can be harvested")
                 .comment("Examples: 'minecraft:dirt', '#forge:sand/colorless'")
@@ -70,17 +61,12 @@ public class ServerConfig extends ConfigBase {
                         "minecraft:warped_nylium",
                         "minecraft:crimson_nylium",
                         "minecraft:netherrack"
-                ), Objects::nonNull);
+                ), () -> "", Objects::nonNull);
         allowedTreeToolsSpec = builder
                 .comment("The tools which the player is allowed to harvest trees")
                 .defineList("tree_harvesting.allowed_tree_tools", Arrays.asList(
-                        "minecraft:wooden_axe",
-                        "minecraft:golden_axe",
-                        "minecraft:stone_axe",
-                        "minecraft:iron_axe",
-                        "minecraft:diamond_axe",
-                        "minecraft:netherite_axe"
-                ), Objects::nonNull);
+                        "#minecraft:axes"
+                ), () -> "", Objects::nonNull);
         considerTool = builder
                 .comment("If the held tool should be considered when right-click harvesting")
                 .define("crop_harvesting.consider_tool", true);
