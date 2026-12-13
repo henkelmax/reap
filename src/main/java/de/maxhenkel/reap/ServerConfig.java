@@ -42,7 +42,7 @@ public class ServerConfig extends ConfigBase {
                 .comment("The log blocks that are allowed to get harvested by the tree harvester")
                 .comment("Examples: 'minecraft:oak_log', '#minecraft:logs'")
                 .defineList("tree_harvesting.log_types", List.of(
-                        "#minecraft:logs"
+                        "#reap:logs"
                 ), () -> "", Objects::nonNull);
         groundTypesSpec = builder
                 .comment("The blocks that are allowed below logs that can be harvested")
@@ -52,9 +52,9 @@ public class ServerConfig extends ConfigBase {
                 ), () -> "", Objects::nonNull);
         allowedTreeToolsSpec = builder
                 .comment("The tools which the player is allowed to harvest trees")
-                .comment("Examples: 'minecraft:diamond_axe', '#c:tools/mining_tool")
+                .comment("Examples: 'minecraft:diamond_axe', '#c:tools/mining_tool', '#minecraft:axes'")
                 .defineList("tree_harvesting.allowed_tree_tools", List.of(
-                        "#minecraft:axes"
+                        "#reap:axes"
                 ), () -> "", Objects::nonNull);
         considerTool = builder
                 .comment("If the held tool should be considered when right-click harvesting")
