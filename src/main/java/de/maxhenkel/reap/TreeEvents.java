@@ -55,7 +55,7 @@ public class TreeEvents {
             return false;
         }
 
-        if (Main.SERVER_CONFIG.allowedTreeTools.stream().noneMatch(tag -> tag.contains(heldItem.getItem()))) {
+        if (Main.SERVER_CONFIG.allowedTreeTools.stream().noneMatch(entry -> entry.test(heldItem.getItemHolder()))) {
             return false;
         }
 
@@ -121,12 +121,12 @@ public class TreeEvents {
 
     private static boolean isLog(Level world, BlockPos pos) {
         BlockState b = world.getBlockState(pos);
-        return Main.SERVER_CONFIG.logTypes.stream().anyMatch(tag -> tag.contains(b.getBlock()));
+        return Main.SERVER_CONFIG.logTypes.stream().anyMatch(entry -> entry.test(b.getBlockHolder()));
     }
 
     private static boolean isGround(Level world, BlockPos pos) {
         BlockState b = world.getBlockState(pos);
-        return Main.SERVER_CONFIG.groundTypes.stream().anyMatch(tag -> tag.contains(b.getBlock()));
+        return Main.SERVER_CONFIG.groundTypes.stream().anyMatch(entry -> entry.test(b.getBlockHolder()));
     }
 
     private static void destroy(Level world, Player player, BlockPos pos, ItemStack heldItem) {
