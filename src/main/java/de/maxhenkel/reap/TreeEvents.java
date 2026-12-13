@@ -58,7 +58,7 @@ public class TreeEvents {
             return false;
         }
 
-        if (ReapMod.SERVER_CONFIG.allowedTreeTools.stream().noneMatch(tag -> tag.contains(heldItem.getItem()))) {
+        if (ReapMod.SERVER_CONFIG.allowedTreeTools.stream().noneMatch(entry -> entry.test(heldItem.typeHolder()))) {
             return false;
         }
 
@@ -124,12 +124,12 @@ public class TreeEvents {
 
     private static boolean isLog(Level world, BlockPos pos) {
         BlockState b = world.getBlockState(pos);
-        return ReapMod.SERVER_CONFIG.logTypes.stream().anyMatch(tag -> tag.contains(b.getBlock()));
+        return ReapMod.SERVER_CONFIG.logTypes.stream().anyMatch(entry -> entry.test(b.typeHolder()));
     }
 
     private static boolean isGround(Level world, BlockPos pos) {
         BlockState b = world.getBlockState(pos);
-        return ReapMod.SERVER_CONFIG.groundTypes.stream().anyMatch(tag -> tag.contains(b.getBlock()));
+        return ReapMod.SERVER_CONFIG.groundTypes.stream().anyMatch(entry -> entry.test(b.typeHolder()));
     }
 
     private static void destroy(Level world, Player player, BlockPos pos, ItemStack heldItem) {

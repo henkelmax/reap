@@ -39,7 +39,7 @@ public class CropEvents {
         BlockState state = world.getBlockState(pos);
         Block blockClicked = state.getBlock();
 
-        if (ReapMod.SERVER_CONFIG.reapWhitelist.stream().noneMatch(tag -> tag.contains(state.getBlock()))) {
+        if (ReapMod.SERVER_CONFIG.reapWhitelist.stream().noneMatch(entry -> entry.test(state.typeHolder()))) {
             return false;
         }
 
