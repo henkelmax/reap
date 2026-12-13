@@ -8,7 +8,6 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -35,36 +34,26 @@ public class ServerConfig extends ConfigBase {
         super(builder);
         reapWhitelistSpec = builder
                 .comment("The blocks that should get harvested by right-clicking")
-                .defineList("crop_harvesting.whitelist", Arrays.asList(
-                        "minecraft:nether_wart",
-                        "minecraft:potatoes",
-                        "minecraft:carrots",
-                        "minecraft:wheat",
-                        "minecraft:beetroots",
-                        "minecraft:cocoa"
+                .comment("Examples: 'minecraft:wheat', '#c:crops/beetroot")
+                .defineList("crop_harvesting.whitelist", List.of(
+                        "#reap:harvestable"
                 ), () -> "", Objects::nonNull);
         logTypesSpec = builder
                 .comment("The log blocks that are allowed to get harvested by the tree harvester")
                 .comment("Examples: 'minecraft:oak_log', '#minecraft:logs'")
-                .defineList("tree_harvesting.log_types", Arrays.asList(
+                .defineList("tree_harvesting.log_types", List.of(
                         "#minecraft:logs"
                 ), () -> "", Objects::nonNull);
         groundTypesSpec = builder
                 .comment("The blocks that are allowed below logs that can be harvested")
-                .comment("Examples: 'minecraft:dirt', '#forge:sand/colorless'")
-                .defineList("tree_harvesting.ground_types", Arrays.asList(
-                        "minecraft:dirt",
-                        "minecraft:grass_block",
-                        "minecraft:coarse_dirt",
-                        "minecraft:podzol",
-                        "minecraft:mycelium",
-                        "minecraft:warped_nylium",
-                        "minecraft:crimson_nylium",
-                        "minecraft:netherrack"
+                .comment("Examples: 'minecraft:dirt', '#c:sands/colorless'")
+                .defineList("tree_harvesting.ground_types", List.of(
+                        "#reap:tree_ground"
                 ), () -> "", Objects::nonNull);
         allowedTreeToolsSpec = builder
                 .comment("The tools which the player is allowed to harvest trees")
-                .defineList("tree_harvesting.allowed_tree_tools", Arrays.asList(
+                .comment("Examples: 'minecraft:diamond_axe', '#c:tools/mining_tool")
+                .defineList("tree_harvesting.allowed_tree_tools", List.of(
                         "#minecraft:axes"
                 ), () -> "", Objects::nonNull);
         considerTool = builder
